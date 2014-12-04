@@ -26,7 +26,7 @@
 ##* 5 servers
 # '''Create network (may be it is created by packstack)'''
 
-Environment:
+## Environment:
 
 ::* FLOATING_IP_START
 ::* FLOATING_IP_END
@@ -35,7 +35,7 @@ Environment:
 ::* TENANT_NETWORK_GATEWAY
 ::* TENANT_NETWORK_CIDR
 
-Command:
+## Command:
 
 <pre>
 neutron net-create ext-net --shared --router:external=True
@@ -57,7 +57,9 @@ IMAGE_ID=`glance image-list | grep centossimple0| awk '{print $2}'`
 I=1
 nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 <\pre>
+
 Wait for the volume creation (Cinder-CEPH or Cinder bug)
+
 <pre>
 I=2
 nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
@@ -67,11 +69,15 @@ nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 I=3
 nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 <\pre>
+
 Check machines (One VM must be on a same node):
+
 <pre>
 nova show ....
 <\pre>
+
 floating create:
+
 <pre>
 nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
 nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
@@ -79,7 +85,9 @@ neutron floatingip-create ext-net
 neutron floatingip-list
 nova floating-ip-associate   centos00$I ${IP_FROM_FLOAT_LIST_$I}
 <\pre>
+
 #'''Bonnie test:'''
+
 <pre>
 ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
 <\pre>
@@ -87,7 +95,9 @@ ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
 <pre>
 sed -i s/nameserver.*/"nameserver 8.8.8.8"/ /etc/resolv.conf
 <\pre>
-I  do not undestend, bat DNS have not works :(
+
+I do not understand, but DNS have not work :-(
+
 <pre>
 yum -y install http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
 yum -y update
