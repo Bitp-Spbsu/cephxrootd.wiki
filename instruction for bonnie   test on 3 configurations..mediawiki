@@ -51,8 +51,6 @@ I=1
 nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 </pre>
 Wait for the volume creation (Cinder-CEPH or Cinder bug)
-
 <pre>
 I=2
-nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 <\pre>
