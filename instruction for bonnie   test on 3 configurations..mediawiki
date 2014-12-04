@@ -1,4 +1,4 @@
-# configurations:
+# ==configurations:==
 ## Openstack with cinder on LVM (LVM on controller node in the SPbSU case):
 ##* AMQP_BACKEND=qpid
 ##* server01 - Network node (neutron, ml2)
@@ -24,14 +24,19 @@
 ##* server02-05  have network conection to the managment-net and CEPH-net
 ##* server01 - managment-net and publick-net
 ##* 5 servers
-# Create network (may be it is created by packstack)
+# ==Create network (may be it is created by packstack)==
+
 Environment:
+
+{
 FLOATING_IP_START
 FLOATING_IP_END
 EXTERNAL_NETWORK_GATEWAY
 EXTERNAL_NETWORK_CIDR
 TENANT_NETWORK_GATEWAY
 TENANT_NETWORK_CIDR
+}
+
 {
 neutron net-create ext-net --shared --router:external=True
 neutron subnet-create ext-net --name ext-subnet --allocation-pool start=$FLOATING_IP_START,end=$FLOATING_IP_END  --disable-dhcp --gateway $EXTERNAL_NETWORK_GATEWAY $EXTERNAL_NETWORK_CIDR
