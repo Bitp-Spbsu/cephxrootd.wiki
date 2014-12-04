@@ -1,4 +1,4 @@
-# _configurations:_
+# '''configurations:'''
 ## Openstack with cinder on LVM (LVM on controller node in the SPbSU case):
 ##* AMQP_BACKEND=qpid
 ##* server01 - Network node (neutron, ml2)
