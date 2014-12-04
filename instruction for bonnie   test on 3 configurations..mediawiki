@@ -25,18 +25,14 @@
 ##* server01 - managment-net and publick-net
 ##* 5 servers
 # '''Create network (may be it is created by packstack)'''
-
 ## Environment:
-
 ::* FLOATING_IP_START
 ::* FLOATING_IP_END
 ::* EXTERNAL_NETWORK_GATEWAY
 ::* EXTERNAL_NETWORK_CIDR
 ::* TENANT_NETWORK_GATEWAY
 ::* TENANT_NETWORK_CIDR
-
 ## Command:
-
 <pre>
 neutron net-create ext-net --shared --router:external=True
 neutron subnet-create ext-net --name ext-subnet --allocation-pool
@@ -47,5 +43,12 @@ neutron router-create demo-router
 neutron router-interface-add demo-router demo-subnet
 neutron router-gateway-set demo-router ext-net
 </pre>
-
-
+#'''Create volumes and VMs:'''
+<pre>
+glance image-create --name=centossimple0 --disk-format=qcow2 --container-format=bare  --is-public=true\
+< $PATH_TO_IMAGE/simplecentos0.qcow2
+IMAGE_ID=`glance image-list | grep centossimple0| awk '{print $2}'`
+I=1
+nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
+<\pre>
+Wait for the volume creation (Cinder-CEPH or Cinder bug)
