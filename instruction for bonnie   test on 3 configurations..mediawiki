@@ -43,11 +43,9 @@ neutron router-create demo-router
 neutron router-interface-add demo-router demo-subnet
 neutron router-gateway-set demo-router ext-net
 </pre>
-
 #'''Create volumes and VMs:'''
-
 <pre>
-glance image-create --name=centossimple0 --disk-format=qcow2 --container-format=bare  --is-public=true
+glance image-create --name=centossimple0 --disk-format=qcow2 --container-format=bare  --is-public=true < $PATH_TO_IMAGE/simplecentos0.qcow2
 </pre>
 
 Wait for the volume creation (Cinder-CEPH or Cinder bug)
