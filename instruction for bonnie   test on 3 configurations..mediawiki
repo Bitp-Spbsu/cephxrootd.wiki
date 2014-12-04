@@ -57,3 +57,23 @@ Wait for the volume creation (Cinder-CEPH or Cinder bug)
 I=2
 nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
 </pre>
+......
+<pre>
+I=3
+nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
+</pre>
+Check machines (One VM must be on a same node):
+
+<pre>
+nova show ....
+<\pre>
+
+floating create:
+
+<pre>
+nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
+nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
+neutron floatingip-create ext-net
+neutron floatingip-list
+nova floating-ip-associate   centos00$I ${IP_FROM_FLOAT_LIST_$I}
+<\pre>
