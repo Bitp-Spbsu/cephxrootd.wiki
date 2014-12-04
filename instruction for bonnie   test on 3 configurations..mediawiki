@@ -48,3 +48,113 @@ neutron router-interface-add demo-router demo-subnet
 neutron router-gateway-set demo-router ext-net
 </pre>
 
+#'''Create volumes and VMs:'''
+
+<pre>
+glance image-create --name=centossimple0 --disk-format=qcow2 --container-format=bare  --is-public=true\
+< $PATH_TO_IMAGE/simplecentos0.qcow2
+IMAGE_ID=`glance image-list | grep centossimple0| awk '{print $2}'`
+I=1
+nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
+<\pre>
+Wait for the volume creation (Cinder-CEPH or Cinder bug)
+<pre>
+I=2
+nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
+<\pre>
+...
+<pre>
+I=3
+nova volume-create --image-id $IMAGE_ID --display-name centosboot0$I 20
+<\pre>
+Check machines (One VM must be on a same node):
+<pre>
+nova show ....
+<\pre>
+floating create:
+<pre>
+nova secgroup-add-rule default icmp -1 -1 0.0.0.0/0
+nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
+neutron floatingip-create ext-net
+neutron floatingip-list
+nova floating-ip-associate   centos00$I ${IP_FROM_FLOAT_LIST_$I}
+<\pre>
+#'''Bonnie test:'''
+<pre>
+ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
+<\pre>
+
+<pre>
+sed -i s/nameserver.*/"nameserver 8.8.8.8"/ /etc/resolv.conf
+<\pre>
+I  do not undestend, bat DNS have not works :(
+<pre>
+yum -y install http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+yum -y update
+fdisk /dev/vda
+<\pre>
+
+create 15GB disk /dev/sda3
+
+<pre>
+reboot
+<\pre>
+
+Return to machine:
+<pre>
+ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
+<\pre>
+
+Bonni install and setting:
+<pre>
+sed -i s/nameserver.*/"nameserver 8.8.8.8"/ /etc/resolv.conf
+yum -y install  bonnie++ screen
+mkfs.ext4 /dev/vda3
+mkdir /bonnie
+mount /dev/vda3 /bonnie
+<pre>
+
+Start bonnie:
+<pre>
+bonnie++ -u root -d /bonnie -s 14000
+<\pre>
+
+Example output:
+
+<pre>
+~]#  bonnie++ -r 1024 -u root -d /bonnie -s 38000 -n 256
+Using uid:0, gid:0.
+Writing a byte at a time...done
+Writing intelligently...done
+Rewriting...done
+Reading a byte at a time...done
+Reading intelligently...done
+start 'em...done...done...done...done...done...
+Create files in sequential order...done.
+Stat files in sequential order...done.
+Delete files in sequential order...done.
+Create files in random order...done.
+Stat files in random order...done.
+Delete files in random order...done.
+Version  1.96       ------Sequential Output------ --Sequential Input- --Random-
+Concurrency   1     -Per Chr- --Block-- -Rewrite- -Per Chr- --Block-- --Seeks--
+Machine        Size K/sec %CP K/sec %CP K/sec %CP K/sec %CP K/sec %CP  /sec %CP
+centos0      38000M   514  96 28459   4  8941   1  2692  94 77822   6 529.3  10
+Latency             27709us    4626ms    3333ms   34345us     186ms   73183us
+Version  1.96       ------Sequential Create------ --------Random Create--------
+centos0             -Create-- --Read--- -Delete-- -Create-- --Read--- -Delete--
+             files  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP
+               256 11446  40 301667  95   947   1 16829  58 358239  99   501   0
+Latency              3108ms     509us   16809ms     676ms     132us   19182ms
+1.96,1.96,centos0,1,1409599348,38000M,,514,96,28459,4,8941,1,2692,94,77822,6,529.3,10,256,,,,,11446,40,301667,95,947,1,16829,58,358239,99,501,0,27709us,462ms,3333ms,34345us,186ms,73183us,3108ms,509us,16809ms,676ms,132us,19182ms
+<\pre>
+
+Need only:
+<pre>
+1.96,1.96,centos0,1,1409599348,38000M,,514,96,28459,4,8941,1,2692,94,77822,6,529.3,10,256,,,,,11446,40,301667,95,947,1,16829,58,358239,99,501,0,27709us,462ms,3333ms,34345us,186ms,73183us,3108ms,509us,16809ms,676ms,132us,19182ms
+<\pre>
+
+I can put it to web page 
+
+http://alice15.spbu.ru/bonnie2
+http://alice15.spbu.ru/bonnie2/?t=blockio
