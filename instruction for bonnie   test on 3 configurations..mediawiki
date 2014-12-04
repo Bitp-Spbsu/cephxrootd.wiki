@@ -66,7 +66,7 @@ Check machines (One VM must be on a same node):
 
 <pre>
 nova show ....
-<\pre>
+</pre>
 
 floating create:
 
@@ -76,4 +76,35 @@ nova secgroup-add-rule default tcp 22 22 0.0.0.0/0
 neutron floatingip-create ext-net
 neutron floatingip-list
 nova floating-ip-associate   centos00$I ${IP_FROM_FLOAT_LIST_$I}
+</pre>
+==='''Bonnie test:'''===
+<pre>
+ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
+</pre>
+I do not understand, but DNS have not work :-(
+<pre>
+yum -y install http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
+yum -y update
+fdisk /dev/vda
+</pre>
+create 15GB disk /dev/sda3
+<pre>
+reboot
+</pre>
+Return to machine:
+<pre>
+ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
 <\pre>
+Bonni install and setting:
+<pre>
+sed -i s/nameserver.*/"nameserver 8.8.8.8"/ /etc/resolv.conf
+yum -y install  bonnie++ screen
+mkfs.ext4 /dev/vda3
+mkdir /bonnie
+mount /dev/vda3 /bonnie
+</pre>
+Start bonnie:
+<pre>
+bonnie++ -u root -d /bonnie -s 14000
+</pre>
+
