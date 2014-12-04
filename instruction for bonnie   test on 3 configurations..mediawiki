@@ -1,4 +1,4 @@
-# '''configurations:'''
+=== '''configurations:'''===
 ## Openstack with cinder on LVM (LVM on controller node in the SPbSU case):
 ##* AMQP_BACKEND=qpid
 ##* server01 - Network node (neutron, ml2)
@@ -24,7 +24,7 @@
 ##* server02-05  have network conection to the managment-net and CEPH-net
 ##* server01 - managment-net and publick-net
 ##* 5 servers
-# '''Create network (may be it is created by packstack)'''
+=== '''Create network (may be it is created by packstack)'''===
 ## Environment:
 ::* FLOATING_IP_START
 ::* FLOATING_IP_END
