@@ -107,4 +107,40 @@ Start bonnie:
 <pre>
 bonnie++ -u root -d /bonnie -s 14000
 </pre>
+Example output:
+
+<pre>
+~]#  bonnie++ -r 1024 -u root -d /bonnie -s 38000 -n 256
+Using uid:0, gid:0.
+Writing a byte at a time...done
+Writing intelligently...done
+Rewriting...done
+Reading a byte at a time...done
+Reading intelligently...done
+start 'em...done...done...done...done...done...
+Create files in sequential order...done.
+Stat files in sequential order...done.
+Delete files in sequential order...done.
+Create files in random order...done.
+Stat files in random order...done.
+Delete files in random order...done.
+Version  1.96       ------Sequential Output------ --Sequential Input- --Random-
+Concurrency   1     -Per Chr- --Block-- -Rewrite- -Per Chr- --Block-- --Seeks--
+Machine        Size K/sec %CP K/sec %CP K/sec %CP K/sec %CP K/sec %CP  /sec %CP
+centos0      38000M   514  96 28459   4  8941   1  2692  94 77822   6 529.3  10
+Latency             27709us    4626ms    3333ms   34345us     186ms   73183us
+Version  1.96       ------Sequential Create------ --------Random Create--------
+centos0             -Create-- --Read--- -Delete-- -Create-- --Read--- -Delete--
+             files  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP
+               256 11446  40 301667  95   947   1 16829  58 358239  99   501   0
+Latency              3108ms     509us   16809ms     676ms     132us   19182ms
+1.96,1.96,centos0,1,1409599348,38000M,,514,96,28459,4,8941,1,2692,94,77822,6,529.3,10,256,,,,,11446,40,301667,95,947,1,16829,58,358239,99,501,0,27709us,462ms,3333ms,34345us,186ms,73183us,3108ms,509us,16809ms,676ms,132us,19182ms
+</pre>
+Need only:
+<pre>
+1.96,1.96,centos0,1,1409599348,38000M,,514,96,28459,4,8941,1,2692,94,77822,6,529.3,10,256,,,,,11446,40,301667,95,947,1,16829,58,358239,99,501,0,27709us,462ms,3333ms,34345us,186ms,73183us,3108ms,509us,16809ms,676ms,132us,19182ms
+</pre>
+I can put it to web page 
+[[http://alice15.spbu.ru/bonnie2]]
+[[http://alice15.spbu.ru/bonnie2/?t=blockio]]
 
