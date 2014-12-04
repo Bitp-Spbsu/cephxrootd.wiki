@@ -1,6 +1,6 @@
-1) configurations:
+== configurations: ==
 
-1. Openstack with cinder on LVM (LVM on controller node in the SPbSU case):
+## Openstack with cinder on LVM (LVM on controller node in the SPbSU case):
 
 AMQP_BACKEND=qpid
 server01 - Network node (neutron, ml2)
@@ -12,3 +12,27 @@ server02-05  have network conection to the managment-net
 server01 - managment-net and publick-net
 
 5 servers
+## Openstack with cinder on dedicated  CEPH:
+
+AMQP_BACKEND=qpid
+server01 - Network node (neutron, ml2)
+server02 - controller node
+server03,server04,server05 = compute nodes
+server06,server07,server08 = CEPH (3 osd+ 3 mon)
+
+server02-08  have network conection to the managment-net and CEPH-net
+server01 - managment-net and publick-net
+
+8 servers
+
+##  Openstack with cinder on CEPH on compute nodes:
+
+AMQP_BACKEND=qpid
+server01 - Network node (neutron, ml2)
+server02 - controller node
+server03,server04,server05 = compute nodes, CEPH (3 osd+ 3 mon)
+server02-05  have network conection to the managment-net and CEPH-net
+server01 - managment-net and publick-net
+
+5 servers
+
