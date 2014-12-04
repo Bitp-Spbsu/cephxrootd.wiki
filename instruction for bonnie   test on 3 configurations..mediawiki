@@ -107,6 +107,7 @@ Start bonnie:
 <pre>
 bonnie++ -u root -d /bonnie -s 14000
 </pre>
+It may take several hours. use the <pre>screen</pre>
 Example output:
 
 <pre>
