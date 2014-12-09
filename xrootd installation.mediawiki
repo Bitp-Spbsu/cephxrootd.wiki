@@ -177,6 +177,14 @@ to
 <pre>
 RULE     PATH:/ AUTHZ:delete| NOAUTHZ:read|write|write-once| VO:*| CERT:IGNORE
 </pre>
+restart services on server:
+<pre>
+~]# l=restart;for i in cmsd xrootd; do service $i $l; done 
+</pre>
+** Copy by xrootd client:
+<pre>
+~]$ xrdcopy -d1  /etc/passwd  root://alice05.spbu.ru:1094///filetest.`date +%s`
+</pre>
 
 
 
