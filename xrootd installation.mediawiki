@@ -45,7 +45,7 @@ or
 XROOTD_INSTANCES="server,manager"
 CMSD_INSTANCES="server,manager"
 </pre>
-* /etc/xrootd/*
+* /etc/xrootd/...
 ** Server:
 <pre>
 ~]# cat  > /etc/xrootd/server.cfg << EOF
@@ -130,13 +130,12 @@ mount /dev/sd... /data00
 ~]# mkdir /data00/namespaceroot
 ~]# chown -R  xrootd: /data00
 </pre>
-==Start services==
+== Start services ==
 * Start services
 <pre>
 ~]# l=start;for i in cmsd xrootd; do service $i $l; done   
 </pre>
 * Check logs
-
 ** For server:
 I/O logs
 <pre>
@@ -146,13 +145,37 @@ Monitoring logs:
 <pre>
  ~]# tail -f /var/log/xrootd/server/cmsd.log
 </pre>
- ** For manager:
+** For manager:
 <pre>
  ~]# tail -f /var/log/xrootd/manager/xrootd.log
 </pre>
 Monitoring logs:
 <pre>
  ~]# tail -f /var/log/xrootd/manager/cmsd.log
+</pre>
+== Check installation ==
+* By autorisation.
+** create proxy. 
+<pre>
+~]# voms-proxy-init   --voms alice
+</pre>
+** copy file through alien
+<pre>
+~]$ /cvmfs/alice.cern.ch/bin/alien -user azaroche -exec "add file-`hostname`-`date +%s`-SPbSU-SE  file://`hostname -f`/etc/passwd ALICE::SPbSU::CEPH_test"
+</pre>
+* Without autorisation.
+** Change server setting :
+edit file:
+<pre>
+~]# vim /etc/grid-security/xrootd/TkAuthz.Authorization
+</pre>
+Change line:
+<pre>
+RULE     PATH:/ AUTHZ:delete|read|write|write-once| NOAUTHZ:| VO:*| CERT:IGNORE
+</pre>
+to 
+<pre>
+RULE     PATH:/ AUTHZ:delete| NOAUTHZ:read|write|write-once| VO:*| CERT:IGNORE
 </pre>
 
 
