@@ -12,11 +12,15 @@ gpgcheck=0
 enabled=1
 EOF
 </pre>
+
 #packages installation
+
 <per>
 yum -y  install xrootd-client xrootd xrootd-alicetokenacc  
 </pre>
-Optional:
+
+Optional\:
+
 <pre>
  ~]# yum -y install http://cern.ch/kiryanov/xrootd-apmon-1.0-5.noarch.rpm
 </pre>
