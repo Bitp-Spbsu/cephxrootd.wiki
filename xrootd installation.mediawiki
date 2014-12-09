@@ -1,5 +1,5 @@
 =simple. Xrootd3 for disk storage=
-#repositories installation 
+# repositories installation 
 <pre>
 ~]# yum install  epel-release
 </pre>
@@ -12,7 +12,7 @@ gpgcheck=0
 enabled=1
 EOF
 </pre>
-#packages installation
+# packages installation
 <pre>
  ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  
 </pre>
@@ -22,7 +22,7 @@ Optional\:
 </pre>
 # configure:
 ## /etc/sysconfig/xrootd
-##*For server only:
+##* For server only:
 <pre>
 ~]# cat > /etc/sysconfig/xrootd << EOF
 XROOTD_USER=xrootd
@@ -35,7 +35,7 @@ XROOTD_INSTANCES="server"
 CMSD_INSTANCES="server"
 EOF
 </pre>
-##*For manager or server+manager we can change:
+##* For manager or server+manager we can change:
 <pre>
 XROOTD_INSTANCES="manager"
 CMSD_INSTANCES="manager"
