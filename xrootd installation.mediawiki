@@ -48,7 +48,7 @@ CMSD_INSTANCES="server,manager"
 * /etc/xrootd/*
 ** Server:
 <pre>
-~]# cat /etc/xrootd/server.cfg
+~]# cat  > /etc/xrootd/server.cfg << EOF
 all.export / nolock r/w nocheck norcreate
 all.role server
 all.manager alice05.spbu.ru 3122
@@ -75,5 +75,80 @@ ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
 sec.protocol /usr/lib64 unix
 ftsofs.thirdparty.statedirectory /var/spool/xrootd
 all.adminpath /var/spool/xrootd
+EOF
 </pre>
+** Manager:
+<pre>
+~]# cat >/etc/xrootd/manager.cfg << EOF
+all.export / r/w
+all.role manager
+all.manager alice05.spbu.ru 3122
+xrd.network nodnr
+xrd.protocol xrootd *
+all.adminpath /var/spool/xrootd
+xrd.pidpath /var/spool/xrootd
+cms.pidpath /var/spool/xrootd
+xrd.port 1094
+xrootd.monitor all flush 60s window 30s dest files info user alice11.spbu.ru:9930
+cms.delay servers 1 startup 10
+cms.sched cpu 10 io 10 space 80
+cms.space min 2% 1g 5% 5g
+EOF
+</pre>
+==Firewall ==
+*Server:
+<pre>
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
+</pre>
+Manager:
+<pre>
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 3122 -j ACCEPT
+</pre>
+==Disk space  settind==
+*Crerate directory
+<pre>
+~]# mkdir /data00
+</pre>
+* If you use dedicated disk you should to format and mount this disk:
+<pre>
+fdisk /dev/sda(bc..)
+.....
+fsck.xfs(ext4....) /dev/sd...
+......
+mount /dev/sd... /data00
+</pre>
+*Create subdirectory
+<pre>
+~]# mkdir /data00/xrootd
+~]# mkdir /data00/namespaceroot
+~]# chown -R  xrootd: /data00
+</pre>
+==Start services==
+* Start services
+<pre>
+~]# l=start;for i in cmsd xrootd; do service $i $l; done   
+</pre>
+* Check logs
+** For server:
+I/O logs
+<pre>
+ ~]# tail -f /var/log/xrootd/server/xrootd.log
+</pre>
+Monitoring logs:
+<pre>
+ ~]# tail -f /var/log/xrootd/server/cmsd.log
+</pre>
+** For manager:
+<pre>
+ ~]# tail -f /var/log/xrootd/manager/xrootd.log
+</pre>
+Monitoring logs:
+<pre>
+ ~]# tail -f /var/log/xrootd/manager/cmsd.log
+</pre>
+
+
 
