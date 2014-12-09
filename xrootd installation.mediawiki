@@ -145,7 +145,7 @@ Monitoring logs:
 <pre>
  ~]# tail -f /var/log/xrootd/server/cmsd.log
 </pre>
-** For manager:
+ * For manager:
 <pre>
  ~]# tail -f /var/log/xrootd/manager/xrootd.log
 </pre>
