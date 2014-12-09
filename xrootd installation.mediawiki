@@ -136,6 +136,7 @@ mount /dev/sd... /data00
 ~]# l=start;for i in cmsd xrootd; do service $i $l; done   
 </pre>
 * Check logs
+
 ** For server:
 I/O logs
 <pre>
@@ -145,7 +146,7 @@ Monitoring logs:
 <pre>
  ~]# tail -f /var/log/xrootd/server/cmsd.log
 </pre>
- * For manager:
+ ** For manager:
 <pre>
  ~]# tail -f /var/log/xrootd/manager/xrootd.log
 </pre>
