@@ -1,0 +1,5 @@
+=simple. Xrootd3 for disk storage=
+#repositories installation 
+<pre>
+~]# yum install  epel-release
+</pre>
