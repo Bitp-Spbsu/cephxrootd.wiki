@@ -14,9 +14,33 @@ EOF
 </pre>
 #packages installation
 <pre>
-yum -y  install xrootd-client xrootd xrootd-alicetokenacc  
+ ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  
 </pre>
 Optional\:
 <pre>
  ~]# yum -y install http://cern.ch/kiryanov/xrootd-apmon-1.0-5.noarch.rpm
+</pre>
+# configure:
+For server only:
+<pre>
+~]# cat > /etc/sysconfig/xrootd << EOF
+XROOTD_USER=xrootd
+XROOTD_GROUP=xrootd
+XROOTD_SERVER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/server.cfg -k 7"
+XROOTD_MANAGER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/manager.cfg -k 7"
+CMSD_SERVER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/server.cfg -k 7"
+CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 7"
+XROOTD_INSTANCES="server"
+CMSD_INSTANCES="server"
+EOF
+</pre>
+Fo manager or server+manager we can change:
+<pre>
+XROOTD_INSTANCES="manager"
+CMSD_INSTANCES="manager"
+</pre>
+or
+<pre>
+XROOTD_INSTANCES="server,manager"
+CMSD_INSTANCES="server,manager"
 </pre>
