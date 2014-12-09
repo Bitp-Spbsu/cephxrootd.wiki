@@ -95,6 +95,10 @@ cms.sched cpu 10 io 10 space 80
 cms.space min 2% 1g 5% 5g
 EOF
 </pre>
+Permissions to autentification files and keys:
+<pre>
+~]# chown xrootd: -R /etc/grid-security/xrootd/
+</pre>
 ==Firewall ==
 *Server:
 <pre>
@@ -107,7 +111,7 @@ Manager:
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 3122 -j ACCEPT
 </pre>
-==Disk space  settind==
+==Disk space  setting==
 *Crerate directory
 <pre>
 ~]# mkdir /data00
