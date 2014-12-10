@@ -185,6 +185,15 @@ restart services on server:
 <pre>
 ~]$ xrdcopy -d1  /etc/passwd  root://alice05.spbu.ru:1094///filetest.`date +%s`
 </pre>
+=Xrootd4 for CEPH=
+== repositories installation ==
+<pre>
+~]# yum install  epel-release
+</pre>
+Put to the file  /etc/yum.repos.d/epel.repo line in the \[epel\] section:
+<pre>
+exclude=*ceph* *rados* librbd*
+</pre>
 
 
 
