@@ -187,13 +187,26 @@ restart services on server:
 </pre>
 =Xrootd4 for CEPH=
 == repositories installation ==
+epel:
 <pre>
 ~]# yum install  epel-release
 </pre>
-Put to the file  /etc/yum.repos.d/epel.repo line in the \[epel\] section:
+Put to the file  /etc/yum.repos.d/epel.repo line in the [epel] section:
 <pre>
 exclude=*ceph* *rados* librbd*
 </pre>
-
-
-
+eos:
+<pre>
+~]# cat > /etc/yum.repos.d/eos.repo << EOF
+[eos-diamond]
+name=eos-diamond
+baseurl=http://eos.cern.ch/rpms/eos-diamond/slc-6-x86_64/
+enabled=1
+gpgcheck=0
+EOF
+</pre>
+ceph:
+<pre>
+~]# yum install http://ceph.com/rpm-giant/el6/ceph-release-1-0.el6.noarch.rpm
+</pre>
+== packages installation ==
