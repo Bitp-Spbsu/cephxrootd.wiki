@@ -218,4 +218,9 @@ ceph:
 <pre>
  ~]# yum install ceph
 </pre>
+radosfs:
+<pre>
+ ~]# cd /net/alice22/scratch/distr/xrootd-ceph-v3
+ ~]# yum localinstall radosfs-0.5.1-1.x86_64.rpm radosfs-tools-0.5.1-1.x86_64.rpm xrootd-rados-oss-0.1.1-1.x86_64.rpm
+</pre>
 
