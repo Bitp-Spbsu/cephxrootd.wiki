@@ -212,7 +212,7 @@ ceph:
 == packages installation ==
 xrootd4:
 <pre>
- ~]# yum install xrootd4 xrootd4-server xrootd4-client
+ ~]# yum install xrootd4 xrootd4-client
 </pre>
 ceph:
 <pre>
