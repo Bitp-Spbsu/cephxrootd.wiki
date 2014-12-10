@@ -210,3 +210,12 @@ ceph:
 ~]# yum install http://ceph.com/rpm-giant/el6/ceph-release-1-0.el6.noarch.rpm
 </pre>
 == packages installation ==
+xrootd4:
+<pre>
+ ~]# yum install xrootd4 xrootd4-server xrootd4-client
+</pre>
+ceph:
+<pre>
+ ~]# yum install ceph
+</pre>
+
