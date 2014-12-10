@@ -283,6 +283,7 @@ radososs.datapools /:data0
 radososs.metadatapools /:data0-mtd
 radososs.user admin
 xrootd.async nosf off
+EOF
 </pre>
 ==Firewall ==
 *Server:
