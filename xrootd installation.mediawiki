@@ -223,11 +223,17 @@ radosfs + aliceToken:
  ~]# cd /net/alice22/scratch/distr/xrootd-ceph-v3
  xrootd-ceph-v3]# yum localinstall radosfs-0.5.1-1.x86_64.rpm radosfs-tools-0.5.1-1.x86_64.rpm xrootd-rados-oss-0.1.1-1.x86_64.rpm
  xrootd-ceph-v3]# cp xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.* tokenauthz-1.1.9/.libs/libTokenAuthz.* /usr/lib64/
+</pre>
+
+
+== configure: ==
+* Ceph and xrootd authorization:
+<pre>
+ ~]# cd /net/alice22/scratch/distr/xrootd-ceph-v3
  xrootd-ceph-v3]# cp -r grid-security /etc/
  xrootd-ceph-v3]# chown  -R xrootd.xrootd /etc/grid-security
  xrootd-ceph-v3]# cp ceph/ceph* /etc/ceph/
 </pre>
-== configure: ==
 * /etc/sysconfig/xrootd
 ** For server only:
 <pre>
@@ -241,13 +247,6 @@ CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 
 XROOTD_INSTANCES="server"
 CMSD_INSTANCES="server"
 EOF
-</pre>
-
-
-
-Check CEPH:
-<pre>
-ceph status
 </pre>
 * /etc/xrootd/...
 ** Server:
@@ -286,5 +285,12 @@ radososs.datapools /:data0
 radososs.metadatapools /:data0-mtd
 radososs.user admin
 xrootd.async nosf off
+</pre>
+
+
+
+Check CEPH:
+<pre>
+ceph status
 </pre>
 
