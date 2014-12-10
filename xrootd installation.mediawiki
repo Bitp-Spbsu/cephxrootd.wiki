@@ -225,6 +225,66 @@ radosfs + aliceToken:
  xrootd-ceph-v3]# cp xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.* tokenauthz-1.1.9/.libs/libTokenAuthz.* /usr/lib64/
  xrootd-ceph-v3]# cp -r grid-security /etc/
  xrootd-ceph-v3]# chown  -R xrootd.xrootd /etc/grid-security
+ xrootd-ceph-v3]# cp ceph/ceph* /etc/ceph/
+</pre>
+== configure: ==
+* /etc/sysconfig/xrootd
+** For server only:
+<pre>
+~]# cat > /etc/sysconfig/xrootd << EOF
+XROOTD_USER=xrootd
+XROOTD_GROUP=xrootd
+XROOTD_SERVER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/server.cfg -k 7"
+XROOTD_MANAGER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/manager.cfg -k 7"
+CMSD_SERVER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/server.cfg -k 7"
+CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 7"
+XROOTD_INSTANCES="server"
+CMSD_INSTANCES="server"
+EOF
 </pre>
 
+
+
+Check CEPH:
+<pre>
+ceph status
+</pre>
+* /etc/xrootd/...
+** Server:
+<pre>
+~]# cat  > /etc/xrootd/server.cfg << EOF
+all.export / nolock r/w nocheck norcreate
+all.role server
+all.manager alice05.spbu.ru 3122
+xrd.protocol xrootd *
+xrd.port 1094
+xrootd.monitor all flush 60s window 30s dest files info user alice11.spbu.ru:9930
+xrootd.async off
+xrd.sched mint 32 maxt 2048 avlt 512 idle 780
+ofs.trace open
+ofs.osslib /usr/lib64/libRadosOss.so
+ftsofs.thirdparty 1
+ftsofs.thirdparty.slots 5
+ftsofs.thirdparty.slotrate 25
+xrd.network buffsz 0 nodnr
+ofs.authorize 1
+cms.delay servers 1 startup 10
+cms.sched cpu 10 io 10 space 80
+oss.defaults nomig nodread nocheck norcreate nolock
+oss.alloc 512M 2 0
+oss.fdlimit * max
+#oss.cache public /data00/xrootd
+#oss.localroot /data00/namespaceroot
+xrootd.seclib /usr/lib64/libXrdSec.so
+ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
+sec.protocol /usr/lib64 unix
+acc.authdb /etc/xrootd/Authfile
+ftsofs.thirdparty.statedirectory /var/spool/xrootd
+all.adminpath /var/spool/xrootd
+radososs.config /etc/ceph/ceph.conf
+radososs.datapools /:data0
+radososs.metadatapools /:data0-mtd
+radososs.user admin
+xrootd.async nosf off
+</pre>
 
