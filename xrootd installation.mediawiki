@@ -272,8 +272,6 @@ cms.sched cpu 10 io 10 space 80
 oss.defaults nomig nodread nocheck norcreate nolock
 oss.alloc 512M 2 0
 oss.fdlimit * max
-#oss.cache public /data00/xrootd
-#oss.localroot /data00/namespaceroot
 xrootd.seclib /usr/lib64/libXrdSec.so
 ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
 sec.protocol /usr/lib64 unix
@@ -286,10 +284,19 @@ radososs.metadatapools /:data0-mtd
 radososs.user admin
 xrootd.async nosf off
 </pre>
-
-
-
-Check CEPH:
+==Firewall ==
+*Server:
+<pre>
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
+</pre>
+== Start services ==
+* Start services
+<pre>
+~]# l=start;for i in cmsd xrootd; do service $i $l; done   
+</pre>
+== Check installation ==
+*Check CEPH:
 <pre>
 ceph status
 </pre>
