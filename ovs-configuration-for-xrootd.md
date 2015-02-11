@@ -44,3 +44,45 @@ ping 10.30.30.10
 if you want to reset configuration you need to delete port:
 
 `ovs-vsctl del-port br-int ceph`
+
+
+`ovsdb-tool show-log -m`
+
+output:
+
+<pre>
+record 259: 2015-02-11 23:02:31.077 "ovs-vsctl: /usr/bin/ovs-vsctl --timeout=120 -- --if-exists del-port qvo626befdf-35 -- add-port br-int qvo626befdf-35 -- set Interface qvo626befdf-35 external-ids:iface-id=626befdf-350d-4bdd-a098-82e541c8ec2e external-ids:iface-status=active external-ids:attached-mac=fa:16:3e:55:c6:a1 external-ids:vm-uuid=83d77f51-893c-401b-9ea6-bf6b222c3561"
+	table Port insert row "qvo626befdf-35" (5f0e8f34):
+	table Interface insert row "qvo626befdf-35" (385fdd84):
+	table Bridge row "br-int" (c6b4698f):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 260: 2015-02-11 23:02:31.083
+	table Interface row "qvo626befdf-35" (385fdd84):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 261: 2015-02-11 23:02:32.505 "ovs-vsctl: /usr/bin/ovs-vsctl --timeout=120 -- --if-exists del-port qvof1c22fe5-97 -- add-port br-int qvof1c22fe5-97 -- set Interface qvof1c22fe5-97 external-ids:iface-id=f1c22fe5-977a-491e-89ab-f7fbc785799b external-ids:iface-status=active external-ids:attached-mac=fa:16:3e:b4:8c:db external-ids:vm-uuid=83d77f51-893c-401b-9ea6-bf6b222c3561"
+	table Port insert row "qvof1c22fe5-97" (bcea91b7):
+	table Interface insert row "qvof1c22fe5-97" (4f678c32):
+	table Bridge row "br-int" (c6b4698f):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 262: 2015-02-11 23:02:32.510
+	table Interface row "qvof1c22fe5-97" (4f678c32):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 263: 2015-02-11 23:02:33.350 "ovs-vsctl: /usr/bin/ovs-vsctl --timeout=10 set Port qvo626befdf-35 tag=1"
+	table Port row "qvo626befdf-35" (5f0e8f34):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 264: 2015-02-11 23:02:33.351
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 265: 2015-02-11 23:02:34.973 "ovs-vsctl: /usr/bin/ovs-vsctl --timeout=10 set Port qvof1c22fe5-97 tag=2"
+	table Port row "qvof1c22fe5-97" (bcea91b7):
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+record 266: 2015-02-11 23:02:34.974
+	table Open_vSwitch row a47d55d3 (a47d55d3):
+
+</pre>
