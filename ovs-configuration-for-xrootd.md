@@ -86,3 +86,9 @@ record 266: 2015-02-11 23:02:34.974
 	table Open_vSwitch row a47d55d3 (a47d55d3):
 
 </pre>
+
+
+
+## links
+
+[OpenStack: OVS Deep Dive ](http://openvswitch.org/slides/OpenStack-131107.pdf)
