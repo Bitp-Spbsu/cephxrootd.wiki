@@ -25,3 +25,22 @@ and to ifcfg-eth1(net2) (may be it's not required)
 
 `DEFROUTE=no`
 
+### how to configure OVS to allow VM to access node on which it runs
+
+The main problem is to find tag associated with NET2 
+
+`ovs-vsctl show`
+
+current method: brutforce
+
+After you know proper tag you can add a port to OVS br-int bridge and set an IP on it
+`ovs-vsctl add-port br-int ceph tag=2 -- set interface ceph type=internal
+
+ifconfig ceph 10.30.30.217 netmask 255.255.255.0 up
+
+ping 10.30.30.10
+`
+
+if you want to reset configuration you need to delete port:
+
+`ovs-vsctl del-port br-int ceph`
