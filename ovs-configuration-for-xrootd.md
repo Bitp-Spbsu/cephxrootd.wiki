@@ -8,8 +8,12 @@ If someone need access to xrootd service (and hence to openstack internal networ
 
 
 at present time we have two networks:
+
 1. standard network 10.0.0.0/24 with floating IP configured 
+
 2. network 10.30.30.0/24 for access to xrootd/ceph on nodes
+
+
 
 configuration issue is the following: default GW must point to NET1 GW, but due to the fact that both networks are configured using DHCP, and NET2 configured after NET1 default GW is set to NET2 GW. I don't want to set GW explicitly because I'd like to make VM template as general as possible.
 
