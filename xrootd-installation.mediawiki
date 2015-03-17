@@ -220,19 +220,30 @@ ceph:
 </pre>
 radosfs + aliceToken:
 <pre>
- ~]# cd /net/alice22/scratch/distr/xrootd-ceph-v3
- xrootd-ceph-v3]# yum localinstall radosfs-0.5.1-1.x86_64.rpm radosfs-tools-0.5.1-1.x86_64.rpm xrootd-rados-oss-0.1.1-1.x86_64.rpm
- xrootd-ceph-v3]# cp xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.* tokenauthz-1.1.9/.libs/libTokenAuthz.* /usr/lib64/
+ ~]# yum localinstall http://alice22.spbu.ru/distr/xrootd-ceph-v3/radosfs-0.5.1-1.x86_64.rpm http://alice22.spbu.ru/distr/xrootd-ceph-v3/radosfs-tools-0.5.1-1.x86_64.rpm http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-rados-oss-0.1.1-1.x86_64.rpm
+ ~]# cd /usr/lib64/
+  lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.la 
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.so
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.so.0
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-alicetokenacc-1.2.5-inst/lib/libXrdAliceTokenAcc.so.0.0.0
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.a
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.la
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.lai
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.so
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.so.1
+ lib64]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/tokenauthz-1.1.9/.libs/libTokenAuthz.so.1.0.0
 </pre>
 
 
 == configure: ==
 * Ceph and xrootd authorization:
 <pre>
- ~]# cd /net/alice22/scratch/distr/xrootd-ceph-v3
- xrootd-ceph-v3]# cp -r grid-security /etc/
- xrootd-ceph-v3]# chown  -R xrootd.xrootd /etc/grid-security
- xrootd-ceph-v3]# cp ceph/ceph* /etc/ceph/
+ ~]# mkdir -p /etc/grid-security/xrootd/
+ ~]# cd  /etc/grid-security/xrootd/
+ xrootd]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/grid-security/xrootd/privkey.pem
+ xrootd]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/grid-security/xrootd/pubkey.pem
+ xrootd]# wget http://alice22.spbu.ru/distr/xrootd-ceph-v3/grid-security/xrootd/TkAuthz.Authorization
+ xrootd]# chown  -R xrootd.xrootd /etc/grid-security
 </pre>
 * /etc/sysconfig/xrootd
 ** For server only:
