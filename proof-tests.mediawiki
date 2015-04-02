@@ -7,7 +7,7 @@ Start pod and subimit workers:
 pod-server start
 pod-ssh --debug submit -c ~/PoD-ssh.conf
 </pre>
-Start root:
+Start root benchmarks [https://root.cern.ch/drupal/content/proof-benchmark-framework-tproofbench]:
 <pre>
 root -l
 root [0] TProofBench pb(gSystem->GetFromPipe("pod-info -c"))
