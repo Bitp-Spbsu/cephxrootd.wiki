@@ -6,7 +6,7 @@ Let's try to do this?
 
 [[EC2 configuration]]
 
-[[instruction for bonnie test on 3 configurations.]]
+[[instruction for bonnie   test on 3 configurations.]]
 
 [[ovs configuration for xrootd]]
 
