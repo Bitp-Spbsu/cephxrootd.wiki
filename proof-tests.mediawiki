@@ -34,5 +34,5 @@ root [5] p->ShowDataSet("BenchDataSet00")
 >> Staged (S)    : 100.0 %
 >> Corrupted (C) :   0.0 %
 >> Default tree  : /EventTree
-root [7]      
+root [6] pb.RunDataSetx("BenchDataSet00")    
 </pre>
