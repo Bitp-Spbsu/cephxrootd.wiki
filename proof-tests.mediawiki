@@ -1,0 +1,38 @@
+=PoD installation and setting=
+main link [http://pod.gsi.de/]
+== Simple setting (ssh agents) ==
+== Start tests ==
+Start pod and subimit workers:
+<pre>
+pod-server start
+pod-ssh --debug submit -c ~/PoD-ssh.conf
+</pre>
+Start root:
+<pre>
+root -l
+root [0] TProofBench pb(gSystem->GetFromPipe("pod-info -c"))
+root [1] TProof *p = TProof::Open(gSystem->GetFromPipe("pod-info -c"))
+root [2] pb.MakeDataSet("BenchDataSet00",-1,"root://alice22.spbu.ru:1094//00/event?remote=1",0) 
+......................................
+root [4] p->ShowDataSets()
+Dataset repository: /home/zar/.proof/datasets
+Dataset URI                               | # Files | Default tree | # Events |   Disk   | Staged
+/default/zar/BenchDataSet                 |      24 | /EventTree   |  7.2e+05 |     4 GB |  100 %
+/default/zar/BenchDataSet00               |       8 | /EventTree   |  2.4e+05 |     1 GB |  100 %
+root [5] p->ShowDataSet("BenchDataSet00")
+   #. SC | Entries | Size       | URL
+   1. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-4.root
+   2. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-5.root
+   3. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-2.root
+   4. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-8.root
+   5. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-1.root
+   6. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-6.root
+   7. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-3.root
+   8. Sc |   30000 |  187.0 MiB | root://alice22.spbu.ru//00/event-host-10-0-0-53.cloud.spbu.ru-7.root
+>> There are 8 file(s) in dataset: 8 (100.0%) matched your criteria (SsCc)
+>> Total size    : 1.5 GiB
+>> Staged (S)    : 100.0 %
+>> Corrupted (C) :   0.0 %
+>> Default tree  : /EventTree
+root [7]      
+</pre>
