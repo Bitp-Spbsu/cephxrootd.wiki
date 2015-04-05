@@ -3,15 +3,7 @@
 <pre>
 ~]# yum install  epel-release
 </pre>
-<pre>
-~]# cat > /etc/yum.repos.d/eos-berill.repo << EOF
-[eos-beryll]
-name=EOS 0.3 Version
-baseurl=http://eos.cern.ch/rpms/eos-beryll/slc-6-x86_64/
-gpgcheck=0
-enabled=1
-EOF
-</pre>
+
 == packages installation ==
 <pre>
  ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  xrootd-server  iptables-services
