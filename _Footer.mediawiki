@@ -152,3 +152,5 @@ restart services on server:
 <pre>
 ~]$ xrdcopy -d1  /etc/passwd  root://alice05.spbu.ru:1094///filetest.`date +%s`
 </pre>
+=distribs links=
+[http://pcalienbuild4.cern.ch:8888/x86_64-unknown-linux-gnu/v2-19/packages.html]
