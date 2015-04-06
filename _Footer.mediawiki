@@ -56,7 +56,7 @@ EOF
 </pre>
 ** Manager:
 <pre>
-~]# cat >/etc/xrootd/manager.cfg << EOF
+~]# cat >/etc/xrootd/xrootd-manager.cfg << EOF
 all.export / r/w
 all.role manager
 all.manager alice05.spbu.ru 3122
@@ -108,9 +108,9 @@ mount /dev/sd... /data00
 ~]# chown -R  xrootd: /data00
 </pre>
 == Start services ==
-* Start services
+* Start services (for server)
 <pre>
-~]# l=start;for i in cmsd xrootd; do service $i $l; done   
+~]# l=start;for i in cmsd xrootd; do systemctl  $l $i@server.service; done   
 </pre>
 * Check logs
 ** For server:
