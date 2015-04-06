@@ -3,6 +3,16 @@
 <pre>
 ~]# yum install  epel-release
 </pre>
+<pre>
+~]# cat > /etc/yum.repos.d/xal.repo << EOF
+[xal]
+name = alien packages
+baseurl = http://alice22.spbu.ru/distr/repo/aliroot/
+enabled=1
+gpgcheck=0
+EOF
+</pre>
+
 
 == packages installation ==
 <pre>
