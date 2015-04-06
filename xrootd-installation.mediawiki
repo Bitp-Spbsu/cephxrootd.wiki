@@ -1,4 +1,4 @@
-=simple. Xrootd3 for disk storage=
+=simple. Xrootd3 for disk storage --- OLD=
 == repositories installation ==
 <pre>
 ~]# yum install  epel-release
