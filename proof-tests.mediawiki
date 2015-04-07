@@ -18,6 +18,11 @@ make install
 cd 
 echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
 source PoD/3.16/PoD_env.sh
+cat >> .PoD/user_worker_env.sh << EOF
+#!/bin/bash
+export TMPDIR=~/tmp
+EOF
+mkdir ~/tmp
 </pre>
 == Simple setting (ssh agents) ==
 == Start tests ==
