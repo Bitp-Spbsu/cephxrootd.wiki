@@ -6,6 +6,25 @@ yum install boost-devel cmake
 </pre>
 and root install
 **from cvmfs
+<pre>
+wget http://cvmrepo.web.cern.ch/cvmrepo/yum/cernvm.repo -O /etc/yum.repos.d/cernvm.repo 
+wget http://cvmrepo.web.cern.ch/cvmrepo/yum/RPM-GPG-KEY-CernVM -O /etc/pki/rpm-gpg/RPM-GPG-KEY-CernVM  
+yum update
+yum -y install cvmfs-keys cvmfs
+cat >> /etc/cvmfs/default.local << EOF
+CVMFS_REPOSITORIES=alice.cern.ch
+CVMFS_HTTP_PROXY="http://195.19.226.152:3128"
+CVMFS_QUOTA_LIMIT=6000
+CVMFS_CACHE_BASE=/cache
+CVMFS_IGNORE_SIGNATURE=yes
+EOF
+mkdir /cache
+mount /dev***  /cache
+chown cvmfs: /cache
+cvmfs_config setup
+cvmfs_config chksetup
+ll /cvmfs/alice.cern.ch
+</pre>
 **local install
 *by user
 <pre>
