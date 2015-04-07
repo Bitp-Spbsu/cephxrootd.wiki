@@ -13,6 +13,8 @@ wget http://pod.gsi.de/releases/pod/3.16/PoD-3.16-Source.tar.gz
 tar -xvf PoD-3.16-Source.tar.gz
 cd PoD-3.16-Source
 cmake -C ../BuildSetup.cmake .. 
+make
+make install
 </pre>
 == Simple setting (ssh agents) ==
 == Start tests ==
