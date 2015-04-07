@@ -70,7 +70,7 @@ Start root benchmarks [https://root.cern.ch/drupal/content/proof-benchmark-frame
 root -l
 root [0] TProofBench pb(gSystem->GetFromPipe("pod-info -c"))
 root [1] TProof *p = TProof::Open(gSystem->GetFromPipe("pod-info -c"))
-root [2] pb.MakeDataSet("BenchDataSet00",-1,"root://alice22.spbu.ru:1094//00/event?remote=1",0) 
+root [2] pb.MakeDataSet("BenchDataSet00",-1,"root://alice17.spbu.ru:1094//00/event?remote=1",0) 
 ......................................
 root [4] p->ShowDataSets()
 Dataset repository: /home/zar/.proof/datasets
