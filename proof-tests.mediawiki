@@ -1,5 +1,18 @@
 =PoD installation and setting=
 main link [http://pod.gsi.de/]
+*by root
+<pre>
+yum install boost-devel cmake
+</pre>
+and root install
+**from cvmfs
+**local install
+by user
+<pre>
+wget http://pod.gsi.de/releases/pod/3.16/PoD-3.16-Source.tar.gz
+tar -xvf PoD-3.16-Source.tar.gz
+cd PoD-3.16-Source
+</pre>
 == Simple setting (ssh agents) ==
 == Start tests ==
 Start pod and subimit workers:
