@@ -15,13 +15,16 @@ cd PoD-3.16-Source
 cmake -C ../BuildSetup.cmake .. 
 make
 make install
+cd 
+echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
+source PoD/3.16/PoD_env.sh
 </pre>
 == Simple setting (ssh agents) ==
 == Start tests ==
 Start pod and subimit workers:
 <pre>
 pod-server start
-pod-ssh --debug submit -c ~/PoD-ssh.conf
+pod-ssh --debug submit -c ~/PoD-ssh.local.conf
 </pre>
 Start root benchmarks [https://root.cern.ch/drupal/content/proof-benchmark-framework-tproofbench]:
 <pre>
