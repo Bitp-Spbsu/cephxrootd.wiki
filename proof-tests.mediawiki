@@ -37,11 +37,26 @@ make install
 cd 
 echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
 source PoD/3.16/PoD_env.sh
-cat >> .PoD/user_worker_env.sh << EOF
+</pre>
+For local root installation
+<pre>
+cat >> ~/.PoD/user_worker_env.sh << EOF
 #!/bin/bash
 export TMPDIR=~/tmp
 EOF
 mkdir ~/tmp
+</pre>
+For cvmfs installation:
+<pre>
+cat >> ~/.PoD/user_worker_env.sh << EOF
+#!/bin/bash
+#!/bin/bash
+export TMPDIR=~/tmp
+export XROOTD=/cvmfs/alice.cern.ch/x86_64-2.6-gnu-4.1.2/Packages/AliEn/v2-19-223/api/
+export ROOTSYS=/cvmfs/alice.cern.ch/x86_64-2.6-gnu-4.1.2/Packages/ROOT/v5-34-26
+export PATH=\$XROOTD/bin:\$ROOTSYS/bin:\$PATH
+export LD_LIBRARY_PATH=\$ROOTSYS/lib:\$XROOTD/lib:\$LD_LIBRARY_PATH
+EOF
 </pre>
 == Simple setting (ssh agents) ==
 == Start tests ==
