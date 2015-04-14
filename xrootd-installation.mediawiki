@@ -174,7 +174,7 @@ restart services on server:
 
 == packages installation ==
 <pre>
- ~]# yum -y  install xrootd-client xrootd xrootd-server xrootd-alicetokenacc  
+ ~]# yum -y  install xrootd-client xrootd xrootd-server  
  ~]# yum -y install http://alice22.spbu.ru/distr/repo/xrootdfs/CentOS.6/x86_64/tokenauthz-1.1.9-1.x86_64.rpm
  ~]# yum -y  install http://alice22.spbu.ru/distr/repo/xrootdfs/CentOS.6/x86_64/xrootd-alicetokenacc-1.2.5-1.x86_64.rpm
 </pre>
