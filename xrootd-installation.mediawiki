@@ -166,7 +166,7 @@ restart services on server:
 [http://pcalienbuild4.cern.ch:8888/x86_64-unknown-linux-gnu/v2-19/packages.html]
 
 
-=simple. Xrootd-4 for disk storage on CentOS-7=
+=simple. Xrootd-v4 for disk storage on CentOS-6=
 == repositories installation ==
 <pre>
 ~]# yum install  epel-release
