@@ -164,6 +164,191 @@ restart services on server:
 </pre>
 =distribs links=
 [http://pcalienbuild4.cern.ch:8888/x86_64-unknown-linux-gnu/v2-19/packages.html]
+
+
+=simple. Xrootd-4 for disk storage on CentOS-7=
+== repositories installation ==
+<pre>
+~]# yum install  epel-release
+</pre>
+
+== packages installation ==
+<pre>
+ ~]# yum -y  install xrootd-client xrootd xrootd-server xrootd-alicetokenacc  
+ ~]# yum -y install http://alice22.spbu.ru/distr/repo/xrootdfs/CentOS.6/x86_64/tokenauthz-1.1.9-1.x86_64.rpm
+ ~]# yum -y  install http://alice22.spbu.ru/distr/repo/xrootdfs/CentOS.6/x86_64/xrootd-alicetokenacc-1.2.5-1.x86_64.rpm
+</pre>
+Optional\:
+<pre>
+ ~]# yum -y install http://cern.ch/kiryanov/xrootd-apmon-1.0-5.noarch.rpm
+</pre>
+== configure: ==
+* /etc/sysconfig/xrootd
+** For server only:
+<pre>
+~]# cat > /etc/sysconfig/xrootd << EOF
+XROOTD_USER=xrootd
+XROOTD_GROUP=xrootd
+XROOTD_SERVER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/server.cfg -k 7"
+XROOTD_MANAGER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/manager.cfg -k 7"
+CMSD_SERVER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/server.cfg -k 7"
+CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 7"
+XROOTD_INSTANCES="server"
+CMSD_INSTANCES="server"
+EOF
+</pre>
+** For manager or server+manager we can change:
+<pre>
+XROOTD_INSTANCES="manager"
+CMSD_INSTANCES="manager"
+</pre>
+or
+<pre>
+XROOTD_INSTANCES="server,manager"
+CMSD_INSTANCES="server,manager"
+</pre>
+* /etc/xrootd/...
+** Server:
+<pre>
+~]# cat  > /etc/xrootd/server.cfg << EOF
+all.export / nolock r/w nocheck norcreate
+all.role server
+all.manager alice05.spbu.ru 3122
+xrd.protocol xrootd *
+xrd.port 1094
+xrootd.monitor all flush 60s window 30s dest files info user alice11.spbu.ru:9930
+xrootd.async off
+xrd.sched mint 32 maxt 2048 avlt 512 idle 780
+ofs.trace open
+ftsofs.thirdparty 1
+ftsofs.thirdparty.slots 5
+ftsofs.thirdparty.slotrate 25
+xrd.network buffsz 0 nodnr
+ofs.authorize
+cms.delay servers 1 startup 10
+cms.sched cpu 10 io 10 space 80
+oss.defaults nomig nodread nocheck norcreate nolock
+oss.alloc 512M 2 0
+oss.fdlimit * max
+oss.cache public /data00/xrootd
+oss.localroot /data00/namespaceroot
+xrootd.seclib /usr/lib64/libXrdSec.so
+ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
+sec.protocol /usr/lib64 unix
+ftsofs.thirdparty.statedirectory /var/spool/xrootd
+all.adminpath /var/spool/xrootd
+EOF
+</pre>
+** Manager:
+<pre>
+~]# cat >/etc/xrootd/manager.cfg << EOF
+all.export / r/w
+all.role manager
+all.manager alice05.spbu.ru 3122
+xrd.network nodnr
+xrd.protocol xrootd *
+all.adminpath /var/spool/xrootd
+xrd.pidpath /var/spool/xrootd
+cms.pidpath /var/spool/xrootd
+xrd.port 1094
+xrootd.monitor all flush 60s window 30s dest files info user alice11.spbu.ru:9930
+cms.delay servers 1 startup 10
+cms.sched cpu 10 io 10 space 80
+cms.space min 2% 1g 5% 5g
+EOF
+</pre>
+Permissions to autentification files and keys:
+<pre>
+~]# chown xrootd: -R /etc/grid-security/xrootd/
+</pre>
+==Firewall ==
+*Server:
+<pre>
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
+</pre>
+Manager:
+<pre>
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
+-A INPUT -p tcp -m state --state NEW -m tcp --dport 3122 -j ACCEPT
+</pre>
+==Disk space  setting==
+*Crerate directory
+<pre>
+~]# mkdir /data00
+</pre>
+* If you use dedicated disk you should to format and mount this disk:
+<pre>
+fdisk /dev/sda(bc..)
+.....
+fsck.xfs(ext4....) /dev/sd...
+......
+mount /dev/sd... /data00
+</pre>
+*Create subdirectory
+<pre>
+~]# mkdir /data00/xrootd
+~]# mkdir /data00/namespaceroot
+~]# chown -R  xrootd: /data00
+</pre>
+== Start services ==
+* Start services
+<pre>
+~]# l=start;for i in cmsd xrootd; do service $i $l; done   
+</pre>
+* Check logs
+** For server:
+I/O logs
+<pre>
+ ~]# tail -f /var/log/xrootd/server/xrootd.log
+</pre>
+Monitoring logs:
+<pre>
+ ~]# tail -f /var/log/xrootd/server/cmsd.log
+</pre>
+** For manager:
+<pre>
+ ~]# tail -f /var/log/xrootd/manager/xrootd.log
+</pre>
+Monitoring logs:
+<pre>
+ ~]# tail -f /var/log/xrootd/manager/cmsd.log
+</pre>
+== Check installation ==
+* By autorisation.
+** create proxy. 
+<pre>
+~]# voms-proxy-init   --voms alice
+</pre>
+** copy file through alien
+<pre>
+~]$ /cvmfs/alice.cern.ch/bin/alien -user azaroche -exec "add file-`hostname`-`date +%s`-SPbSU-SE  file://`hostname -f`/etc/passwd ALICE::SPbSU::CEPH_test"
+</pre>
+* Without autorisation.
+** Change server setting :
+edit file:
+<pre>
+~]# vim /etc/grid-security/xrootd/TkAuthz.Authorization
+</pre>
+Change line:
+<pre>
+RULE     PATH:/ AUTHZ:delete|read|write|write-once| NOAUTHZ:| VO:*| CERT:IGNORE
+</pre>
+to 
+<pre>
+RULE     PATH:/ AUTHZ:delete| NOAUTHZ:read|write|write-once| VO:*| CERT:IGNORE
+</pre>
+restart services on server:
+<pre>
+~]# l=restart;for i in cmsd xrootd; do service $i $l; done 
+</pre>
+** Copy by xrootd client:
+<pre>
+~]$ xrdcopy -d1  /etc/passwd  root://alice05.spbu.ru:1094///filetest.`date +%s`
+</pre>
+
+
 =simple. Xrootd3 for disk storage --- OLD=
 == repositories installation ==
 <pre>
