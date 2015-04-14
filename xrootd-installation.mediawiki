@@ -233,7 +233,7 @@ oss.fdlimit * max
 oss.cache public /data00/xrootd
 oss.localroot /data00/namespaceroot
 xrootd.seclib /usr/lib64/libXrdSec.so
-ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
+ofs.authlib /usr/lib/libXrdAliceTokenAcc.so
 sec.protocol /usr/lib64 unix
 ftsofs.thirdparty.statedirectory /var/spool/xrootd
 all.adminpath /var/spool/xrootd
