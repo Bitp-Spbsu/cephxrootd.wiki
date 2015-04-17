@@ -1,4 +1,5 @@
-=PoD installation and setting=
+= PoD installation and setting =
+== Installation ==
 main link [http://pod.gsi.de/]
 *by root
 <pre>
@@ -37,7 +38,6 @@ cmake -C ../BuildSetup.cmake ..
 make
 make install
 cd 
-echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
 source PoD/3.16/PoD_env.sh
 </pre>
 For local root installation
@@ -61,7 +61,10 @@ export LD_LIBRARY_PATH=\$ROOTSYS/lib:\$XROOTD/lib:\$LD_LIBRARY_PATH
 EOF
 </pre>
 == Simple setting (ssh agents) ==
-== Start tests ==
+<pre>
+echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
+</pre>
+= Start tests =
 Start pod and subimit workers:
 <pre>
 pod-server start
