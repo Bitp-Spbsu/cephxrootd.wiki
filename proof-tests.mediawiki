@@ -64,7 +64,8 @@ EOF
 <pre>
 echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
 </pre>
-= Start tests =
+= -Tests- =
+== Start tests ==
 Start pod and subimit workers:
 <pre>
 pod-server start
@@ -98,4 +99,13 @@ root [5] p->ShowDataSet("BenchDataSet00")
 >> Corrupted (C) :   0.0 %
 >> Default tree  : /EventTree
 root [6] pb.RunDataSetx("BenchDataSet00")    
+</pre>
+== Results ==
+CEPHFS From VM to WN on 6x4 cores (6 workers by 4 core):
+<pre>
+root [9] pb.MakeDataSet("BenchDataSet03",1000,"root://alice05.spbu.ru:1094//03/event03?remote=1",0)
+</pre>
+[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-1000-cpephfs.pdf]
+<pre>
+root [9] pb.MakeDataSet("BenchDataSet_2000_cephfs",2000,"root://alice05.spbu.ru:1094//00/event2000?remote=1",0)
 </pre>
