@@ -87,7 +87,7 @@ cat >> ~/.PoD/user_worker_env.sh << EOF
 source /cvmfs/alice.cern.ch/etc/login.sh
 alienv enter VO_ALICE@AliPhysics::vAN-20150416,AliRoot::v5-06-13,fastjet::v3.0.6
 export TMPDIR=~/tmp
-if [ -d $TMPDIR ]; do
+if [ -d \$TMPDIR ]; then
   echo "old tm exist";
 else
   rm -f \$TMPDIR;
@@ -103,6 +103,8 @@ echo "r01,`hostname`,,/home/zar/tmp," > ~/PoD-ssh.local.conf
 == Start tests ==
 Start pod and subimit workers:
 <pre>
+source  .PoD/user_worker_env.sh
+source PoD/3.16/PoD_env.sh
 pod-server start
 pod-ssh --debug submit -c ~/PoD-ssh.local.conf
 </pre>
