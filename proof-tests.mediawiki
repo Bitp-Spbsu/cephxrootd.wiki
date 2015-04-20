@@ -41,6 +41,26 @@ alienv q | less
 </pre>
 Or example search 
 <pre>
+ ~]$ alienv q | grep "AliRoot::vAN-2015"
+VO_ALICE@AliRoot::vAN-20150101
+VO_ALICE@AliRoot::vAN-20150102
+VO_ALICE@AliRoot::vAN-20150103
+VO_ALICE@AliRoot::vAN-20150105
+VO_ALICE@AliRoot::vAN-20150106
+VO_ALICE@AliRoot::vAN-20150107
+VO_ALICE@AliRoot::vAN-20150109
+</pre>
+Define versions:
+<pre>
+~]$ alienv enter VO_ALICE@AliPhysics::vAN-20150416,AliRoot::v5-06-13,fastjet::v3.0.6
+[AliPhysics/vAN-20150416 AliRoot/v5-06-13 fastjet/v3.0.6] ~ >   
+</pre>
+Now you have root, aliroot and etc in the $PATH, $LD_LIBRARY_PATH...
+<pre>
+
+</pre>
+If you defined ROTSYS, you can install PoD:
+<pre>
 wget http://pod.gsi.de/releases/pod/3.16/PoD-3.16-Source.tar.gz
 tar -xvf PoD-3.16-Source.tar.gz
 cd PoD-3.16-Source
