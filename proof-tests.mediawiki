@@ -1,12 +1,12 @@
 = PoD installation and setting =
 == Installation ==
 main link [http://pod.gsi.de/]
-*by root
+=== by root ===
 <pre>
-yum install boost-devel cmake
+yum install boost-devel cmake tcl redhat-lsb-core
 </pre>
 and root install
-**from cvmfs
+==== from cvmfs ====
 <pre>
 wget http://cvmrepo.web.cern.ch/cvmrepo/yum/cernvm.repo -O /etc/yum.repos.d/cernvm.repo 
 wget http://cvmrepo.web.cern.ch/cvmrepo/yum/RPM-GPG-KEY-CernVM -O /etc/pki/rpm-gpg/RPM-GPG-KEY-CernVM  
@@ -26,8 +26,20 @@ cvmfs_config setup
 cvmfs_config chksetup
 ll /cvmfs/alice.cern.ch
 </pre>
-**local install
-*by user
+==== local install ====
+In future (
+=== by user ===
+==== For cvmfs installation ====
+Define main environment:
+<pre>
+source /cvmfs/alice.cern.ch/etc/login.sh
+export ALIEN_ORGANISATION=ALICE
+</pre>
+Search version:
+<pre>
+alienv q | less
+</pre>
+Or example search 
 <pre>
 wget http://pod.gsi.de/releases/pod/3.16/PoD-3.16-Source.tar.gz
 tar -xvf PoD-3.16-Source.tar.gz
