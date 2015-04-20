@@ -84,12 +84,15 @@ For cvmfs installation:
 <pre>
 cat >> ~/.PoD/user_worker_env.sh << EOF
 #!/bin/bash
-#!/bin/bash
+source /cvmfs/alice.cern.ch/etc/login.sh
+alienv enter VO_ALICE@AliPhysics::vAN-20150416,AliRoot::v5-06-13,fastjet::v3.0.6
 export TMPDIR=~/tmp
-export XROOTD=/cvmfs/alice.cern.ch/x86_64-2.6-gnu-4.1.2/Packages/AliEn/v2-19-223/api/
-export ROOTSYS=/cvmfs/alice.cern.ch/x86_64-2.6-gnu-4.1.2/Packages/ROOT/v5-34-26
-export PATH=\$XROOTD/bin:\$ROOTSYS/bin:\$PATH
-export LD_LIBRARY_PATH=\$ROOTSYS/lib:\$XROOTD/lib:\$LD_LIBRARY_PATH
+if [ -d $TMPDIR ]; do
+  echo "old tm exist";
+else
+  rm -f \$TMPDIR;
+  mkdir \$TMPDIR;
+fi
 EOF
 </pre>
 == Simple setting (ssh agents) ==
