@@ -1,5 +1,5 @@
-== xrdcp results  ==
-= xrdcp on xfs from local connect (VM-WN) =
+= xrdcp results  =
+== xrdcp on xfs from local connect (VM-WN) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ xrdcp -v -f -R ~/test.img root://alice22.spbu.ru:1094//01/test.1G.img
 Disabling apmon monitoring since env variable APMON_CONFIG was not found
@@ -43,7 +43,7 @@ sys     0m2.745s
 [zar@host-10-0-0-56 ~]$   
 </pre>
 Speed: 97.02193, 97.755086, 92.524070
-= xrdcp on xfs from GW (VM-GW-SE) =
+== xrdcp on xfs from GW (VM-GW-SE) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://195.19.226.152:1094//01/test.GW.1G.img
 Disabling apmon monitoring since env variable APMON_CONFIG was not found
@@ -90,7 +90,7 @@ sys     0m2.939s
 [zar@host-10-0-0-56 ~]$   
 </pre>
 speed: 100.059813, 97.550813, 85.919969
-= xrdcp on xfs on external SE (VM-GW--ext_SE) =
+== xrdcp on xfs on external SE (VM-GW--ext_SE) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://alice21.spbu.ru:1094//01/test.EXTERNAL.1G.img
 Disabling apmon monitoring since env variable APMON_CONFIG was not found
