@@ -1,0 +1,7 @@
+--- Trivial input output tests by file copy --
+-- Create test file--
+<pre>
+]$ fallocate -l 1G test.img
+]$ ll -h test.img
+-rw-r--r-- 1 zar zar 1.0G Apr 30 10:47 test.img
+</pre>
