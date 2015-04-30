@@ -13,3 +13,5 @@ Let's try to do this?
 [[proof tests]]
 
 [[copy test]]
+
+[[tests result]]
