@@ -1,4 +1,4 @@
-=== Trivial input output tests by file copy ===
+=Trivial input output tests by file copy =
 == Create test file ==
 <pre>
 ]$ fallocate -l 1G test.img
