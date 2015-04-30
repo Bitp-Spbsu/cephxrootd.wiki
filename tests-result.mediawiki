@@ -42,7 +42,7 @@ user    0m1.168s
 sys     0m2.745s
 [zar@host-10-0-0-56 ~]$   
 </pre>
-Speed: 97.02193, 97.755086, 92.524070
+Speed: 97.02193, 97.755086, 92.524070 MB/s
 == xrdcp on xfs from GW (VM-GW-SE) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://195.19.226.152:1094//01/test.GW.1G.img
@@ -89,7 +89,7 @@ user    0m1.142s
 sys     0m2.939s
 [zar@host-10-0-0-56 ~]$   
 </pre>
-speed: 100.059813, 97.550813, 85.919969
+speed: 100.059813, 97.550813, 85.919969 MB/s
 == xrdcp on xfs on external SE (VM-GW--ext_SE) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://alice21.spbu.ru:1094//01/test.EXTERNAL.1G.img
@@ -136,8 +136,54 @@ user    0m0.908s
 sys     0m2.509s
 [zar@host-10-0-0-56 ~]$
 </pre>
-Speed: 99.920141,98.103406,97.276844
+Speed: 99.920141,98.103406,97.276844 MB/s
+== xrdcp on xfs from GW (VM-GW-SE) without NFS ==
+<pre>
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://195.19.226.152:1094//01/test.GW.10.1G.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [94.2 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://195.19.226.152:1094//01/test.GW.10.1G.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 11.487000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 93.474523
+[xrdcp] #################################################################
 
+real    0m12.130s
+user    0m1.051s
+sys     0m2.661s
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://195.19.226.152:1094//01/test.GW.10.1G.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [94.0 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://195.19.226.152:1094//01/test.GW.10.1G.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 11.509000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 93.295844
+[xrdcp] #################################################################
+
+real    0m12.464s
+user    0m1.176s
+sys     0m2.912s
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://195.19.226.152:1094//01/test.GW.101.1G.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [96.5 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://195.19.226.152:1094//01/test.GW.101.1G.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 11.213000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 95.758656
+[xrdcp] #################################################################
+
+real    0m11.819s
+user    0m1.085s
+sys     0m2.750s
+[zar@host-10-0-0-56 ~]$   
+</pre>
+Speed: 93.474523, 93.295844, 95.758656 MB/s
 = TproofBanch test (6 WN, 24 cores, 24 workers, 48 files(events) by 30000 eventes ~ 188MB/file =
 == MakeDataset() on xfs(by nfs) from local connect (VM-WN(nfs)) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-nfs-new.pdf]]
