@@ -369,3 +369,64 @@ SPbSU-SE.25084
 [zar@alice11 ~]$ 
 </pre>
 systime: 0m5.984s, 0m5.918s, 0m5.991s
+== Copy from the CEPH to the site vobox (read) ==
+== Copy from the XFS to the site vobox (read) ==
+<pre>
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get  /alice/cern.ch/user/a/azaroche/SPbSU-SE.25084";
+May  5 13:43:08  info   The cache didn't have the value
+May  5 13:43:08  info   The file azaroche/SPbSU-SE.25084 is in
+May  5 13:43:08  info   The file is really in these SE: ALICE::SPbSU::SE
+                 SE => ALICE::SPbSU::SE  pfn =>root://alice11.spbu.ru:1094///08/36985/a6b25e26-f31b-11e4-91b8-67ec15b3de74
+May  5 13:43:08  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::se
+
+May  5 14:43:08  info   The local copy didn't work
+May  5 14:43:08  info   In getfile, with ALICE::SPbSU::SE
+May  5 14:43:51  info   Everything worked and got /home/zar/ALICE/cache/a6b25e26-f31b-11e4-91b8-67ec15b3de74.264991430826188
+And the file is /home/zar/ALICE/cache/a6b25e26-f31b-11e4-91b8-67ec15b3de74.264991430826188
+
+real    1m6.809s
+user    0m9.294s
+sys     0m10.083s
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get  /alice/cern.ch/user/a/azaroche/SPbSU-SE.14791";
+May  5 13:45:16  info   The cache didn't have the value
+May  5 13:45:16  info   The file azaroche/SPbSU-SE.14791 is in
+May  5 13:45:16  info   The file is really in these SE: ALICE::SPbSU::SE
+                 SE => ALICE::SPbSU::SE  pfn =>root://alice11.spbu.ru:1094///00/21798/87ceb70c-f31b-11e4-b53d-735520649059
+May  5 13:45:16  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::se
+
+May  5 14:45:16  info   The local copy didn't work
+May  5 14:45:16  info   In getfile, with ALICE::SPbSU::SE
+May  5 14:45:59  info   Everything worked and got /home/zar/ALICE/cache/87ceb70c-f31b-11e4-b53d-735520649059.268241430826316
+And the file is /home/zar/ALICE/cache/87ceb70c-f31b-11e4-b53d-735520649059.268241430826316
+
+real    1m7.020s
+user    0m9.268s
+sys     0m10.684s
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get  /alice/cern.ch/user/a/azaroche/SPbSU-SE.32336";
+May  5 13:55:40  info   The cache didn't have the value
+May  5 13:55:40  info   The file azaroche/SPbSU-SE.32336 is in
+May  5 13:55:40  info   The file is really in these SE: ALICE::SPbSU::SE
+                 SE => ALICE::SPbSU::SE  pfn =>root://alice11.spbu.ru:1094///04/49590/54418272-f30f-11e4-9d8f-eb89ebaa9809
+May  5 13:55:40  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::se
+
+May  5 14:55:40  info   The local copy didn't work
+May  5 14:55:40  info   In getfile, with ALICE::SPbSU::SE
+May  5 14:56:23  info   Everything worked and got /home/zar/ALICE/cache/54418272-f30f-11e4-9d8f-eb89ebaa9809.283791430826940
+And the file is /home/zar/ALICE/cache/54418272-f30f-11e4-9d8f-eb89ebaa9809.283791430826940
+
+real    1m6.575s
+user    0m9.307s
+sys     0m10.977s
+</pre>
+systime: 0m10.083s, 0m10.684s, 0m10.977s
+
+
