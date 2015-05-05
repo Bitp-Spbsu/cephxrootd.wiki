@@ -257,3 +257,115 @@ Speed: 0.13, 0.14  Events/s
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-anotherxrootd-new.pdf]]
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-anotherxrootd-new-01.pdf]]
 Speed: 0.50, 0.53
+=alien copy test =
+== Copy to the CEPH from site vobox (write)==
+<pre>
+[zar@alice11 ~]$ file="SPbSU-TEST-CEPHFS".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::CEPH_test"; echo $file
+May  5 10:14:21  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 10:14:26  notice Uploading file to ALICE::SPBSU::CEPH_TEST (based on static SE specification).
+May  5 09:14:27  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 09:14:27  info   In checkFileQuota azaroche: Allowed
+May  5 10:14:27  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::CEPH_TEST
+May  5 10:15:10  info   File saved successfully in SE: ALICE::SPbSU::CEPH_TEST
+May  5 09:15:11  info   Inserting the lfn
+May  5 09:15:11  info   File(s) inserted
+May  5 09:15:11  info   File /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.1720 inserted in the catalog
+May  5 09:15:11  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 10:15:11  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.1720  was added to 1 SEs as specified. Superb!
+
+real    0m55.002s
+user    0m8.527s
+sys     0m5.684s
+SPbSU-TEST-CEPHFS.1720
+[zar@alice11 ~]$ file="SPbSU-TEST-CEPHFS".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::CEPH_test"; echo $file
+May  5 11:09:31  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 11:09:36  notice Uploading file to ALICE::SPBSU::CEPH_TEST (based on static SE specification).
+May  5 10:09:37  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 10:09:37  info   In checkFileQuota azaroche: Allowed
+May  5 11:09:37  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::CEPH_TEST
+May  5 11:10:17  info   File saved successfully in SE: ALICE::SPbSU::CEPH_TEST
+May  5 10:10:17  info   Inserting the lfn
+May  5 10:10:17  info   File(s) inserted
+May  5 10:10:17  info   File /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.17746 inserted in the catalog
+May  5 10:10:17  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 11:10:17  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.17746  was added to 1 SEs as specified. Superb!
+
+real    0m50.874s
+user    0m8.577s
+sys     0m5.717s
+SPbSU-TEST-CEPHFS.17746
+[zar@alice11 ~]$ file="SPbSU-TEST-CEPHFS".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::CEPH_test"; echo $file
+May  5 13:00:28  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 13:00:32  notice Uploading file to ALICE::SPBSU::CEPH_TEST (based on static SE specification).
+May  5 12:00:33  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 12:00:33  info   In checkFileQuota azaroche: Allowed
+May  5 13:00:33  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::CEPH_TEST
+May  5 13:01:19  info   File saved successfully in SE: ALICE::SPbSU::CEPH_TEST
+May  5 12:01:20  info   Inserting the lfn
+May  5 12:01:20  info   File(s) inserted
+May  5 12:01:20  info   File /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.30067 inserted in the catalog
+May  5 12:01:20  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 13:01:20  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.30067  was added to 1 SEs as specified. Superb!
+
+real    0m57.111s
+user    0m8.530s
+sys     0m5.686s
+SPbSU-TEST-CEPHFS.30067
+</pre>
+systime: 0m5.717s, 0m5.684s, 0m5.686s
+== Copy to the XFS from site vobox (write) ==
+<pre>
+[zar@alice11 ~]$ file="SPbSU-SE".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::SE"; echo $file
+May  5 13:13:03  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 13:13:08  notice Uploading file to ALICE::SPBSU::SE (based on static SE specification).
+May  5 12:13:09  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 12:13:09  info   In checkFileQuota azaroche: Allowed
+May  5 13:13:09  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::SE
+May  5 13:13:30  info   File saved successfully in SE: ALICE::SPbSU::SE
+May  5 12:13:31  info   Inserting the lfn
+May  5 12:13:31  info   File(s) inserted
+May  5 12:13:31  info   File /alice/cern.ch/user/a/azaroche/SPbSU-SE.32336 inserted in the catalog
+May  5 12:13:31  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 13:13:31  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-SE.32336  was added to 1 SEs as specified. Superb!
+
+real    0m32.280s
+user    0m8.542s
+sys     0m5.984s
+SPbSU-SE.32336
+[zar@alice11 ~]$ file="SPbSU-SE".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::SE"; echo $file
+May  5 14:40:24  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 14:40:29  notice Uploading file to ALICE::SPBSU::SE (based on static SE specification).
+May  5 13:40:29  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 13:40:29  info   In checkFileQuota azaroche: Allowed
+May  5 14:40:29  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::SE
+May  5 14:40:50  info   File saved successfully in SE: ALICE::SPbSU::SE
+May  5 13:40:51  info   Inserting the lfn
+May  5 13:40:51  info   File(s) inserted
+May  5 13:40:51  info   File /alice/cern.ch/user/a/azaroche/SPbSU-SE.14791 inserted in the catalog
+May  5 13:40:51  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 14:40:51  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-SE.14791  was added to 1 SEs as specified. Superb!
+
+real    0m32.456s
+user    0m8.589s
+sys     0m5.918s
+SPbSU-SE.14791
+[zar@alice11 ~]$ file="SPbSU-SE".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::SE"; echo $file
+May  5 14:41:16  info   The pfn './test.img' does not look like a pfn... let's hope that it refers to 'file://alice11.spbu.ru/home/zar/./test.img'
+May  5 14:41:21  notice Uploading file to ALICE::SPBSU::SE (based on static SE specification).
+May  5 13:41:21  info   In checkFileQuota for user: azaroche, request file size:1073741824
+May  5 13:41:21  info   In checkFileQuota azaroche: Allowed
+May  5 14:41:21  notice We will upload the file file://alice11.spbu.ru/home/zar/./test.img to ALICE::SPbSU::SE
+May  5 14:41:43  info   File saved successfully in SE: ALICE::SPbSU::SE
+May  5 13:41:43  info   Inserting the lfn
+May  5 13:41:43  info   File(s) inserted
+May  5 13:41:43  info   File /alice/cern.ch/user/a/azaroche/SPbSU-SE.25084 inserted in the catalog
+May  5 13:41:43  notice Authorize: EXCELLENT! All of the 1 PFNs where correctly registered.
+May  5 14:41:43  notice OK. The file /alice/cern.ch/user/a/azaroche/SPbSU-SE.25084  was added to 1 SEs as specified. Superb!
+
+real    0m32.849s
+user    0m8.523s
+sys     0m5.991s
+SPbSU-SE.25084
+[zar@alice11 ~]$ 
+</pre>
+systime: 0m5.984s, 0m5.918s, 0m5.991s
