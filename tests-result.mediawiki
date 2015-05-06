@@ -370,6 +370,64 @@ SPbSU-SE.25084
 </pre>
 systime: 0m5.984s, 0m5.918s, 0m5.991s
 == Copy from the CEPH to the site vobox (read) ==
+<pre>
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.1720";
+May  6 12:24:35  info   The cache didn't have the value
+May  6 12:24:35  info   The file azaroche/SPbSU-TEST-CEPHFS.1720 is in
+May  6 12:24:35  info   The file is really in these SE: ALICE::SPbSU::CEPH_TEST
+                 SE => ALICE::SPbSU::CEPH_TEST  pfn =>root://alice05.spbu.ru:1094///10/19752/5d757272-f2f6-11e4-bc69-837624692f39
+May  6 12:24:35  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::ceph_test
+
+May  6 13:24:35  info   The local copy didn't work
+May  6 13:24:35  info   In getfile, with ALICE::SPbSU::CEPH_TEST
+May  6 13:25:24  info   Everything worked and got /home/zar/ALICE/cache/5d757272-f2f6-11e4-bc69-837624692f39.161151430907875
+And the file is /home/zar/ALICE/cache/5d757272-f2f6-11e4-bc69-837624692f39.161151430907875
+
+real    1m12.872s
+user    0m9.418s
+sys     0m6.936s
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.17746";
+May  6 12:26:14  info   The cache didn't have the value
+May  6 12:26:14  info   The file azaroche/SPbSU-TEST-CEPHFS.17746 is in
+May  6 12:26:14  info   The file is really in these SE: ALICE::SPbSU::CEPH_TEST
+                 SE => ALICE::SPbSU::CEPH_TEST  pfn =>root://alice05.spbu.ru:1094///13/50852/12568f62-f2fe-11e4-8673-83142d8fd757
+May  6 12:26:14  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::ceph_test
+
+May  6 13:26:14  info   The local copy didn't work
+May  6 13:26:14  info   In getfile, with ALICE::SPbSU::CEPH_TEST
+May  6 13:27:00  info   Everything worked and got /home/zar/ALICE/cache/12568f62-f2fe-11e4-8673-83142d8fd757.164601430907974
+And the file is /home/zar/ALICE/cache/12568f62-f2fe-11e4-8673-83142d8fd757.164601430907974
+
+real    1m8.876s
+user    0m9.569s
+sys     0m7.707s
+[zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get /alice/cern.ch/user/a/azaroche/SPbSU-TEST-CEPHFS.30067";
+May  6 12:28:23  info   The cache didn't have the value
+May  6 12:28:23  info   The file azaroche/SPbSU-TEST-CEPHFS.30067 is in
+May  6 12:28:23  info   The file is really in these SE: ALICE::SPbSU::CEPH_TEST
+                 SE => ALICE::SPbSU::CEPH_TEST  pfn =>root://alice05.spbu.ru:1094///10/32618/91d843c0-f30d-11e4-b6f2-eb8e11d1e26e
+May  6 12:28:23  info   AND THE QUERY IS SELECT seName from (SELECT DISTINCT b.seName as seName , ifnull(distance,0)+sedemoteread weight
+    FROM SEDistance a right JOIN SE b on (a.seNumber=b.senumber and sitename=?)
+   WHERE (b.seExclusiveRead is NULL or b.seExclusiveRead = '' or
+ b.seExclusiveRead  LIKE concat ('%,' , concat(? , ',%')) ) and ( upper(b.seName)=upper(?) ) ORDER BY weight ASC )d   SPbSU azaroche alice::spbsu::ceph_test
+
+May  6 13:28:23  info   The local copy didn't work
+May  6 13:28:23  info   In getfile, with ALICE::SPbSU::CEPH_TEST
+May  6 13:29:09  info   Everything worked and got /home/zar/ALICE/cache/91d843c0-f30d-11e4-b6f2-eb8e11d1e26e.167821430908103
+And the file is /home/zar/ALICE/cache/91d843c0-f30d-11e4-b6f2-eb8e11d1e26e.167821430908103
+
+real    1m9.617s
+user    0m9.388s
+sys     0m7.658s
+[zar@alice11 ~]$   
+</pre>
+systime: 0m6.936s, 0m7.707s, 0m7.658s
 == Copy from the XFS to the site vobox (read) ==
 <pre>
 [zar@alice11 ~]$ time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "get  /alice/cern.ch/user/a/azaroche/SPbSU-SE.25084";
