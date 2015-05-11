@@ -258,6 +258,7 @@ Speed: 0.13, 0.14  Events/s
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-anotherxrootd-new-01.pdf]]
 Speed: 0.50, 0.53
 =alien copy test =
+[[http://alice22.spbu.ru/distr/log/proof-result/ALICEIO.ps]]
 == Copy to the CEPH from site vobox (write)==
 <pre>
 [zar@alice11 ~]$ file="SPbSU-TEST-CEPHFS".$RANDOM;time  /cvmfs/alice.cern.ch/bin/alien  -user azaroche -exec "add $file  ./test.img  ALICE::SPbSU::CEPH_test"; echo $file
