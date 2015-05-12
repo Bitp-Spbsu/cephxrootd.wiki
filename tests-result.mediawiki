@@ -235,27 +235,39 @@ Speed: 116.978086, 116.927125, 117.054594 MB/s
 = TproofBanch test (6 WN, 24 cores, 24 workers, 48 files(events) by 30000 eventes ~ 188MB/file =
 == MakeDataset() on xfs(by nfs) from local connect (VM-WN(nfs)) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-nfs-new.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-nfs-new-01.pdf]]
+
 Speed: 0.37, 0.32 Events/s 
 == MakeDataset() on xfs from GateWay connect (VM-GW-SE(nfs)) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-nfs-GW-new.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-nfs-GW-new-01.pdf]]
+
 Speed: 0.37, 0.38 Events/s 
 == MakeDataset() on xfs from GateWay connect (VM-GW-SE) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-new-01.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-xfs-new.pdf]]
+
 Speed: 0.22, 022  Events/s 
 == MakeDataset() on cephfs from local connect (VM-WN) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-new.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-new-01.pdf]]
+
 Speed: 0.13, 0.14  Events/s 
 == MakeDataset() on cephfs from GW connect (VM-GW-SE) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-fromGW-new.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-fromGW-new-01.pdf]]
+
 Speed: 0.13, 0.14  Events/s
 == MakeDataset() on external xrootd on xfs from GW connect (VM-GW-external SE) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-anotherxrootd-new.pdf]]
+
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-30000-cpephfs-anotherxrootd-new-01.pdf]]
+
 Speed: 0.50, 0.53
 =alien copy test =
 [[http://alice22.spbu.ru/distr/log/proof-result/ALICEIO.ps]]
