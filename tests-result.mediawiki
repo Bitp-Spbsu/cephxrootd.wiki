@@ -1,4 +1,5 @@
 = xrdcp results  =
+http://alice22.spbu.ru/distr/PICTURE/xrdcp.pdf
 == xrdcp on xfs from local connect (VM-WN) ==
 <pre>
 [zar@host-10-0-0-56 ~]$ xrdcp -v -f -R ~/test.img root://alice22.spbu.ru:1094//01/test.1G.img
