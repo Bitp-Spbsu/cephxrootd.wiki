@@ -233,7 +233,7 @@ sys     0m2.491s
 </pre>
 Speed: 116.978086, 116.927125, 117.054594 MB/s
 = TproofBanch test (6 WN, 24 cores, 24 workers, 48 files(events) by 30000 eventes ~ 188MB/file =
-[[http://alice22.spbu.ru/distr/log/proof-result/proofbench_all.pdf]]
+[[https://docs.google.com/viewer?url=http://alice22.spbu.ru/distr/PICTURE/proofbench_all01.pdf]]
 == MakeDataset() on VM to local virtual disk save  (VM-VM) ==
 [[http://alice22.spbu.ru/distr/log/proof-result/makedataset-vm24-local.pdf]]
 
