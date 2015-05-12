@@ -232,6 +232,56 @@ sys     0m2.491s
 [AliPhysics/vAN-20150416 AliRoot/v5-06-13 fastjet/v3.0.6] ~ >    
 </pre>
 Speed: 116.978086, 116.927125, 117.054594 MB/s
+== xrdcp on ceph from local connect (VM-WN(ceph)) ==
+<pre>
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://alice22.spbu.ru:1094//01/test.local.1G.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [29.1 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://alice22.spbu.ru:1094//01/test.local.1G.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 37.015000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 29.008289
+[xrdcp] #################################################################
+
+real    0m37.820s
+user    0m1.380s
+sys     0m2.669s
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://alice22.spbu.ru:1094//01/test.local.1G01.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [34.1 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://alice22.spbu.ru:1094//01/test.local.1G01.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 31.772000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 33.795223
+[xrdcp] #################################################################
+
+real    0m33.055s
+user    0m1.397s
+sys     0m2.992s
+[zar@host-10-0-0-56 ~]$ time xrdcp -v -f -R ~/test.img root://alice22.spbu.ru:1094//01/test.local.1G02.img
+Disabling apmon monitoring since env variable APMON_CONFIG was not found
+[xrootd] Total 1024.00 MB       |====================| 100.00 % [32.6 MB/s]
+[xrdcp] #################################################################
+[xrdcp] # Source Name              : /home/zar/test.img
+[xrdcp] # Destination Name         : root://alice22.spbu.ru:1094//01/test.local.1G02.img
+[xrdcp] # Data Copied [bytes]      : 1073741824
+[xrdcp] # Realtime [s]             : 33.124000
+[xrdcp] # Eff.Copy. Rate[MB/s]     : 32.415826
+[xrdcp] #################################################################
+
+real    0m33.262s
+user    0m1.290s
+sys     0m2.673s
+[zar@host-10-0-0-56 ~]$
+</pre>
+Speed: 32.415826 33.795223 29.008289 MB/s
+== xrdcp on ceph from GW (VM-GW-SE) ==
+<pre>
+</pre>
 = TproofBanch test (6 WN, 24 cores, 24 workers, 48 files(events) by 30000 eventes ~ 188MB/file =
 [[http://alice22.spbu.ru/distr/PICTURE/proofbench_all01.pdf]]
 == MakeDataset() on VM to local virtual disk save  (VM-VM) ==
