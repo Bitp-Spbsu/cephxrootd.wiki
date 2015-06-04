@@ -15,3 +15,5 @@ Let's try to do this?
 [[copy test]]
 
 [[tests result]]
+
+[[school trenning]]
