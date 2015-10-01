@@ -94,7 +94,7 @@ reboot
 Return to machine:
 <pre>
 ssh $IP_FROM_FLOAT_LIST_1 (2,3) -l root
-<\pre>
+</pre>
 Bonni install and setting:
 <pre>
 sed -i s/nameserver.*/"nameserver 8.8.8.8"/ /etc/resolv.conf
