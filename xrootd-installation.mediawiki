@@ -51,7 +51,7 @@ oss.fdlimit * max
 oss.cache public /data00/xrootd
 oss.cache public /data01/xrootd
 oss.localroot /data00/namespaceroot
-xrootd.seclib /usr/lib64/libXrdSec.so
+xrootd.seclib /usr/lib64/libXrdSec-4.so
 ofs.authlib /usr/lib64/libXrdAliceTokenAcc.so
 sec.protocol /usr/lib64 unix
 ftsofs.thirdparty.statedirectory /var/spool/xrootd
@@ -79,30 +79,6 @@ EOF
 Permissions to autentification files and keys:
 <pre>
 ~]# chown xrootd: -R /etc/grid-security/xrootd/
-</pre>
-* /etc/sysconfig/xrootd
-** For server only:
-<pre>
-~]# cat > /etc/sysconfig/xrootd << EOF
-XROOTD_USER=xrootd
-XROOTD_GROUP=xrootd
-XROOTD_SERVER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/server.cfg -k 7"
-XROOTD_MANAGER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/manager.cfg -k 7"
-CMSD_SERVER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/server.cfg -k 7"
-CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 7"
-XROOTD_INSTANCES="server"
-CMSD_INSTANCES="server"
-EOF
-</pre>
-** For manager or server+manager we can change:
-<pre>
-XROOTD_INSTANCES="manager"
-CMSD_INSTANCES="manager"
-</pre>
-or
-<pre>
-XROOTD_INSTANCES="server,manager"
-CMSD_INSTANCES="server,manager"
 </pre>
 
 
