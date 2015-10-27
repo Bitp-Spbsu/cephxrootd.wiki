@@ -16,11 +16,11 @@ EOF
 
 == packages installation ==
 <pre>
- ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  xrootd-server xrootd-client-libs 
+yum -y  install xrootd-client xrootd xrootd-alicetokenacc  xrootd-server xrootd-client-libs 
 </pre>
 For apmon:
 <pre>
-yum -y  install xrootd-apmon  
+yum -y install http://cern.ch/kiryanov/xrootd-apmon-1.0-5.noarch.rpm
 </pre>
 
 == configure: ==
@@ -80,8 +80,16 @@ Permissions to autentification files and keys:
 <pre>
 ~]# chown xrootd: -R /etc/grid-security/xrootd/
 </pre>
-
-
+*Apmon
+<pre>
+cat >> /etc/sysconfig/apmon << EOF
+MONALISA_HOST=alice11.spbu.ru
+SE_NAME=ALICE::SPbSU::SE
+XROOTD_USER=xrootd
+XROOTD_INSTANCES="server"
+CMSD_INSTANCES="server"
+EOF
+</pre>
 ==Firewall ==
 ===Iptables===
 *Server:
@@ -147,6 +155,10 @@ sysctl -p
 *for manager
 <pre>
 ~]# l=start;for i in cmsd xrootd; do systemctl  $l $i@manager.service; done   
+</pre>
+* Apmon
+<pre>
+systemctl start  apmond 
 </pre>
 * Check logs
 ** For server:
