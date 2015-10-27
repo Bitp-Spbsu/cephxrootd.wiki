@@ -166,7 +166,7 @@ Monitoring logs:
 * By autorisation.
 ** create proxy. 
 <pre>
-~]# voms-proxy-init   --voms alice
+~]# voms-proxy-init  -r  --voms alice
 </pre>
 ** copy file through alien
 <pre>
