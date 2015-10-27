@@ -1,4 +1,4 @@
-=simple. Xrootd-v4 for disk storage on CentOS-7=
+=Xrootd-v4 for disk storage on CentOS-7=
 == repositories installation ==
 <pre>
 ~]# yum install  epel-release
@@ -133,6 +133,12 @@ firewall-cmd --permanent --zone=public --add-port=2131-2132/tcp
 firewall-cmd --permanent --zone=public --add-port=3122/tcp
 firewall-cmd --reload
 </pre>
+*APMON
+<pre>
+firewall-cmd --permanent --zone=public --add-port=8884/udp
+firewall-cmd --reload
+</pre>
+You can change zone for APMON to private.
 ==Disk space  setting==
 *Crerate directory
 <pre>
@@ -151,6 +157,11 @@ mount /dev/sd... /data00
 ~]# mkdir /data00/xrootd
 ~]# mkdir /data00/namespaceroot
 ~]# chown -R  xrootd: /data00
+</pre>
+*For alice production:
+<pre>
+echo fs.file-max = 65500 >> /etc/sysctl.conf 
+sysctl -p
 </pre>
 == Start services ==
 * Start services (for server)
