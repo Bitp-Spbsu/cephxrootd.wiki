@@ -107,16 +107,31 @@ CMSD_INSTANCES="server,manager"
 
 
 ==Firewall ==
+===Iptables===
 *Server:
 <pre>
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
 </pre>
-Manager:
+*Manager:
 <pre>
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 1094:1095 -j ACCEPT
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 2131:2132 -j ACCEPT
 -A INPUT -p tcp -m state --state NEW -m tcp --dport 3122 -j ACCEPT
+</pre>
+===Firewalld===
+*Server:
+<pre>
+firewall-cmd --permanent --zone=public --add-port=1094-1095/tcp
+firewall-cmd --permanent --zone=public --add-port=2131-2132/tcp
+firewall-cmd --reload
+</pre>
+*Manager:
+<pre>
+firewall-cmd --permanent --zone=public --add-port=1094-1095/tcp
+firewall-cmd --permanent --zone=public --add-port=2131-2132/tcp
+firewall-cmd --permanent --zone=public --add-port=3122/tcp
+firewall-cmd --reload
 </pre>
 ==Disk space  setting==
 *Crerate directory
