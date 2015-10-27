@@ -212,7 +212,7 @@ restart services on server:
 </pre>
 Optional\:
 <pre>
- ~]# yum -y install http://cern.ch/kiryanov/xrootd-apmon-1.0-5.noarch.rpm
+ ~]# yum -y install http://alice22.spbu.ru/distr/xrootd-ceph-v3/xrootd-apmon-1.0-5.noarch.rpm
 </pre>
 == configure: ==
 * /etc/sysconfig/xrootd
