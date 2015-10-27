@@ -7,7 +7,7 @@
 ~]# cat > /etc/yum.repos.d/xal.repo << EOF
 [xal]
 name = alien packages
-baseurl = http://alice22.spbu.ru/distr/repo/aliroot/
+baseurl = http://alice22.spbu.ru/distr/repo/aliroot/CentOS.7
 enabled=1
 gpgcheck=0
 EOF
@@ -16,7 +16,11 @@ EOF
 
 == packages installation ==
 <pre>
- ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  xrootd-server  iptables-services
+ ~]# yum -y  install xrootd-client xrootd xrootd-alicetokenacc  xrootd-server xrootd-client-libs 
+</pre>
+For apmon:
+<pre>
+yum -y  install xrootd-apmon  
 </pre>
 
 == configure: ==
@@ -76,6 +80,32 @@ Permissions to autentification files and keys:
 <pre>
 ~]# chown xrootd: -R /etc/grid-security/xrootd/
 </pre>
+* /etc/sysconfig/xrootd
+** For server only:
+<pre>
+~]# cat > /etc/sysconfig/xrootd << EOF
+XROOTD_USER=xrootd
+XROOTD_GROUP=xrootd
+XROOTD_SERVER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/server.cfg -k 7"
+XROOTD_MANAGER_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/manager.cfg -k 7"
+CMSD_SERVER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/server.cfg -k 7"
+CMSD_MANAGER_OPTIONS="-l /var/log/xrootd/cmsd.log -c /etc/xrootd/manager.cfg -k 7"
+XROOTD_INSTANCES="server"
+CMSD_INSTANCES="server"
+EOF
+</pre>
+** For manager or server+manager we can change:
+<pre>
+XROOTD_INSTANCES="manager"
+CMSD_INSTANCES="manager"
+</pre>
+or
+<pre>
+XROOTD_INSTANCES="server,manager"
+CMSD_INSTANCES="server,manager"
+</pre>
+
+
 ==Firewall ==
 *Server:
 <pre>
