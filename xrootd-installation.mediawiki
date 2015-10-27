@@ -144,6 +144,10 @@ sysctl -p
 <pre>
 ~]# l=start;for i in cmsd xrootd; do systemctl  $l $i@server.service; done   
 </pre>
+*for manager
+<pre>
+~]# l=start;for i in cmsd xrootd; do systemctl  $l $i@manager.service; done   
+</pre>
 * Check logs
 ** For server:
 I/O logs
