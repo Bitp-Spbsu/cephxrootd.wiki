@@ -3,7 +3,7 @@
 main link [http://pod.gsi.de/]
 === by root ===
 <pre>
-yum install boost-devel cmake tcl redhat-lsb-core
+yum install boost-devel cmake tcl redhat-lsb-core libX11-devel libXpm-devel
 </pre>
 and root install
 ==== from cvmfs ====
